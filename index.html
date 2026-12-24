@@ -3,130 +3,331 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Glædelig Jul – Vælg din gave</title>
+  <title>Din Julegave 2026</title>
   <style>
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: linear-gradient(135deg, #1b3b2b 0%, #0f2419 100%);
-      color: #fff;
-      margin: 0;
-      padding: 20px;
-      text-align: center;
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-active: #27354f;
+      --accent: #f59e0b;
+      --accent-hover: #d97706;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #334155;
     }
-    h1 { font-size: 1.8rem; margin-bottom: 5px; color: #f8d57e; }
-    p.sub { color: #d0dfd6; margin-bottom: 25px; font-size: 1rem; }
-    .cards {
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-      max-width: 450px;
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #1e293b 0%, #0f172a 100%);
+      color: var(--text);
+      margin: 0;
+      padding: 24px 16px 48px;
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 520px;
       margin: 0 auto;
     }
-    .card {
-      background: #ffffff;
-      color: #222;
-      border-radius: 16px;
-      padding: 18px;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
-      text-align: left;
-      transition: transform 0.2s;
+    header {
+      text-align: center;
+      margin-bottom: 24px;
     }
-    .card img {
-      width: 100%;
-      height: 220px;
-      object-fit: contain;
-      border-radius: 10px;
-      background: #f9f9f9;
-      margin-bottom: 12px;
+    .badge {
+      display: inline-block;
+      background: rgba(245, 158, 11, 0.15);
+      color: var(--accent);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      margin-bottom: 10px;
     }
-    .card h2 { margin: 0 0 8px 0; font-size: 1.25rem; color: #1b3b2b; }
-    .card p { margin: 0 0 15px 0; font-size: 0.95rem; line-height: 1.4; color: #444; }
-    button {
-      width: 100%;
-      padding: 14px;
-      background: #b8292f;
-      color: white;
+    h1 {
+      font-size: 1.75rem;
+      margin: 0 0 8px;
+      font-weight: 700;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin: 0;
+      line-height: 1.4;
+    }
+    /* Faner til hurtigt skift */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background: #0b1120;
+      padding: 6px;
+      border-radius: 14px;
+      margin-bottom: 20px;
+      border: 1px solid var(--border);
+    }
+    .tab-btn {
+      background: transparent;
       border: none;
+      color: var(--muted);
+      padding: 10px 6px;
       border-radius: 10px;
-      font-size: 1rem;
-      font-weight: bold;
+      font-size: 0.85rem;
+      font-weight: 600;
       cursor: pointer;
+      transition: all 0.2s;
     }
-    button:active { background: #8f1d22; }
-    #confirmation {
-      display: none;
-      background: #fff;
-      color: #222;
-      max-width: 450px;
-      margin: 30px auto;
-      padding: 25px;
-      border-radius: 16px;
-      box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+    .tab-btn.active {
+      background: var(--card-active);
+      color: var(--text);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.3);
     }
-    .action-btn {
-      display: block;
-      margin-top: 12px;
-      padding: 14px;
-      background: #1b3b2b;
-      color: #fff;
-      text-decoration: none;
-      border-radius: 10px;
+    /* Fokus-kort */
+    .showcase {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+      transition: all 0.25s ease;
+    }
+    .img-wrap {
+      background: #ffffff;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 260px;
+    }
+    .img-wrap img {
+      max-width: 100%;
+      max-height: 220px;
+      object-fit: contain;
+    }
+    .content {
+      padding: 22px;
+    }
+    .tag {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .content h2 {
+      margin: 0 0 10px;
+      font-size: 1.4rem;
+    }
+    .content p {
+      color: #cbd5e1;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      margin: 0 0 16px;
+    }
+    .highlights {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .highlights li {
+      font-size: 0.9rem;
+      color: #e2e8f0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .highlights li::before {
+      content: "✓";
+      color: var(--accent);
       font-weight: bold;
+    }
+    .select-btn {
+      width: 100%;
+      padding: 15px;
+      background: var(--accent);
+      color: #0f172a;
+      border: none;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+    .select-btn:active {
+      transform: scale(0.98);
+      background: var(--accent-hover);
+    }
+    /* Bekræftelsesskærm */
+    #confirmScreen {
+      display: none;
+      background: var(--card);
+      border: 1px solid var(--accent);
+      border-radius: 20px;
+      padding: 28px 22px;
+      text-align: center;
+      box-shadow: 0 12px 35px rgba(245, 158, 11, 0.15);
+    }
+    #confirmScreen img {
+      width: 140px;
+      height: 140px;
+      object-fit: contain;
+      background: #fff;
+      border-radius: 16px;
+      padding: 12px;
+      margin-bottom: 16px;
+    }
+    .sms-btn {
+      display: block;
+      width: 100%;
+      padding: 15px;
+      background: #10b981;
+      color: #06281e;
+      text-decoration: none;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 1rem;
+      margin-top: 18px;
+    }
+    .back-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 12px;
+      width: 100%;
+      border-radius: 12px;
+      margin-top: 12px;
+      font-size: 0.9rem;
+      cursor: pointer;
     }
   </style>
 </head>
 <body>
 
-  <h1>🎄 Glædelig Jul! 🎄</h1>
-  <p class="sub">Vælg den gave, du allerhelst vil have:</p>
+<div class="container">
+  <header>
+    <div class="badge">🎄 GLÆDELIG JUL</div>
+    <h1>Vælg din julegave</h1>
+    <p class="subtitle">Udforsk de tre muligheder herunder og vælg den, der frister mest.</p>
+  </header>
 
-  <div class="cards" id="giftList">
-    <div class="card">
-      <img src="ur.png" alt="Garmin Venu 4">
-      <h2>Garmin Venu 4</h2>
-      <p>Elegant smartwatch med skarp AMOLED-skærm, indbygget GPS, søvn- og sundhedsmåling samt lang batteritid.</p>
-      <button onclick="selectGift('Garmin Venu 4')">Vælg Garmin Venu 4</button>
+  <div id="selectorView">
+    <div class="tabs">
+      <button class="tab-btn active" onclick="showGift(0)">Smartwatch</button>
+      <button class="tab-btn" onclick="showGift(1)">Kikkert</button>
+      <button class="tab-btn" onclick="showGift(2)">Skistøvler</button>
     </div>
 
-    <div class="card">
-      <img src="kikkert.png" alt="DOF BirdLife Starling">
-      <h2>DOF BirdLife Starling 8x42</h2>
-      <p>Vandtæt og lysstærk kikkert med 1,2 m nærfokus og bredt synsfelt – skabt til fugle og naturoplevelser.</p>
-      <button onclick="selectGift('DOF BirdLife Starling kikkert')">Vælg kikkerten</button>
-    </div>
-
-    <div class="card">
-      <img src="skistoevler.png" alt="Tilpassede skistøvler">
-      <h2>Tilpassede skistøvler</h2>
-      <p>Professionel bootfitting og skistøvler tilpasset præcis til dine fødder for maksimal komfort og kontrol på pisten.</p>
-      <button onclick="selectGift('Tilpassede skistøvler')">Vælg skistøvler</button>
+    <div class="showcase">
+      <div class="img-wrap">
+        <img id="giftImg" src="ur.png" alt="Gavebillede">
+      </div>
+      <div class="content">
+        <div class="tag" id="giftTag">Træning & Hverdag</div>
+        <h2 id="giftTitle">Garmin Venu 4</h2>
+        <p id="giftDesc">Elegant GPS-smartwatch med lysstærk AMOLED-skærm, avanceret søvn- og sundhedsmåling samt lang batteritid.</p>
+        <ul class="highlights" id="giftPoints">
+          <li>Skarp AMOLED-touchskærm og stilrent design</li>
+          <li>Indbygget GPS, puls, EKG og søvnregistrering</li>
+          <li>Op til over en uges batteritid på én opladning</li>
+        </ul>
+        <button class="select-btn" id="chooseBtn" onclick="confirmGift()">Vælg Garmin Venu 4</button>
+      </div>
     </div>
   </div>
 
-  <div id="confirmation">
-    <h2>🎁 Fantastisk valg!</h2>
-    <p id="chosenText" style="font-size: 1.1rem; font-weight: bold; color: #b8292f;"></p>
-    <p>Tryk på knappen herunder for at sende dit valg til mig:</p>
-    <a id="smsLink" class="action-btn" href="#">Send mit valg på SMS</a>
-    <button onclick="resetChoice()" style="background:#ccc; color:#333; margin-top:15px;">Fortryd og vælg om</button>
+  <div id="confirmScreen">
+    <img id="confirmImg" src="" alt="Valgt gave">
+    <div class="badge">🎁 DIT VALG ER KLAR</div>
+    <h2 id="confirmTitle" style="margin: 8px 0;"></h2>
+    <p style="color: var(--muted); font-size: 0.95rem;">Tryk på knappen herunder for at sende dit ønske direkte på SMS.</p>
+    <a id="smsBtn" class="sms-btn" href="#">Send valg på SMS 💌</a>
+    <button class="back-btn" onclick="goBack()">← Se de andre gaver igen</button>
   </div>
+</div>
 
-  <script>
-    function selectGift(giftName) {
-      document.getElementById('giftList').style.display = 'none';
-      document.getElementById('confirmation').style.display = 'block';
-      document.getElementById('chosenText').innerText = 'Du har valgt: ' + giftName;
-      
-      // Indsæt evt. dit telefonnummer efter "sms:" (f.eks. sms:+4512345678)
-      const message = encodeURIComponent('Glædelig jul! Jeg har valgt min julegave: ' + giftName + ' 🎄🎁');
-      document.getElementById('smsLink').href = 'sms:?&body=' + message;
+<script>
+  const gifts = [
+    {
+      tag: "Træning & Hverdag",
+      title: "Garmin Venu 4",
+      img: "ur.png",
+      desc: "Elegant GPS-smartwatch med lysstærk AMOLED-skærm, avanceret søvn- og sundhedsmåling samt lang batteritid.",
+      points: [
+        "Skarp AMOLED-touchskærm og stilrent design",
+        "Indbygget GPS, puls og søvnregistrering",
+        "Lang batteritid på én opladning"
+      ]
+    },
+    {
+      tag: "Fugle & Natur",
+      title: "DOF BirdLife Starling 8x42",
+      img: "kikkert.png",
+      desc: "Vandtæt og nitrogenfyldt håndkikkert med 1,2 m nærfokus og bredt synsfelt – skabt til skarpe naturoplevelser.",
+      points: [
+        "8x forstørrelse og lysstærke 42 mm linser",
+        "Ekstra kort nærfokus på helt ned til 1,2 meter",
+        "Vandtæt og dugfri konstruktion"
+      ]
+    },
+    {
+      tag: "Ski & Komfort",
+      title: "Tilpassede skistøvler",
+      img: "skistoevler.png",
+      desc: "Professionel bootfitting og skistøvler tilpasset præcis til dine fødder for maksimal komfort og kontrol på pisten.",
+      points: [
+        "Individuel opmåling og tilpasning til din fod",
+        "Slut med kolde tæer og trykpunkter",
+        "Bedre balance og præcision på skiene"
+      ]
     }
+  ];
 
-    function resetChoice() {
-      document.getElementById('confirmation').style.display = 'none';
-      document.getElementById('giftList').style.display = 'flex';
-    }
-  </script>
+  let currentIndex = 0;
+
+  function showGift(index) {
+    currentIndex = index;
+    const gift = gifts[index];
+
+    document.querySelectorAll('.tab-btn').forEach((btn, i) => {
+      btn.classList.toggle('active', i === index);
+    });
+
+    document.getElementById('giftImg').src = gift.img;
+    document.getElementById('giftTag').innerText = gift.tag;
+    document.getElementById('giftTitle').innerText = gift.title;
+    document.getElementById('giftDesc').innerText = gift.desc;
+    document.getElementById('chooseBtn').innerText = 'Vælg ' + gift.title;
+
+    const list = document.getElementById('giftPoints');
+    list.innerHTML = '';
+    gift.points.forEach(point => {
+      const li = document.createElement('li');
+      li.innerText = point;
+      list.appendChild(li);
+    });
+  }
+
+  function confirmGift() {
+    const gift = gifts[currentIndex];
+    document.getElementById('selectorView').style.display = 'none';
+    document.getElementById('confirmScreen').style.display = 'block';
+    document.getElementById('confirmImg').src = gift.img;
+    document.getElementById('confirmTitle').innerText = gift.title;
+
+    // Indsæt evt. dit eget mobilnummer efter "sms:" (f.eks. sms:+4512345678)
+    const msg = encodeURIComponent('Glædelig jul! Jeg har valgt min julegave: ' + gift.title + ' 🎄🎁');
+    document.getElementById('smsBtn').href = 'sms:+4528601809?&body=' + msg;
+  }
+
+  function goBack() {
+    document.getElementById('confirmScreen').style.display = 'none';
+    document.getElementById('selectorView').style.display = 'block';
+  }
+</script>
 
 </body>
 </html>
