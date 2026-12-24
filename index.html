@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Glædelig Jul – Vælg din gave</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(135deg, #1b3b2b 0%, #0f2419 100%);
+      color: #fff;
+      margin: 0;
+      padding: 20px;
+      text-align: center;
+    }
+    h1 { font-size: 1.8rem; margin-bottom: 5px; color: #f8d57e; }
+    p.sub { color: #d0dfd6; margin-bottom: 25px; font-size: 1rem; }
+    .cards {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      max-width: 450px;
+      margin: 0 auto;
+    }
+    .card {
+      background: #ffffff;
+      color: #222;
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+      text-align: left;
+      transition: transform 0.2s;
+    }
+    .card img {
+      width: 100%;
+      height: 220px;
+      object-fit: contain;
+      border-radius: 10px;
+      background: #f9f9f9;
+      margin-bottom: 12px;
+    }
+    .card h2 { margin: 0 0 8px 0; font-size: 1.25rem; color: #1b3b2b; }
+    .card p { margin: 0 0 15px 0; font-size: 0.95rem; line-height: 1.4; color: #444; }
+    button {
+      width: 100%;
+      padding: 14px;
+      background: #b8292f;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:active { background: #8f1d22; }
+    #confirmation {
+      display: none;
+      background: #fff;
+      color: #222;
+      max-width: 450px;
+      margin: 30px auto;
+      padding: 25px;
+      border-radius: 16px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+    }
+    .action-btn {
+      display: block;
+      margin-top: 12px;
+      padding: 14px;
+      background: #1b3b2b;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 10px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🎄 Glædelig Jul! 🎄</h1>
+  <p class="sub">Vælg den gave, du allerhelst vil have:</p>
+
+  <div class="cards" id="giftList">
+    <div class="card">
+      <img src="ur.jpg" alt="Garmin Venu 4">
+      <h2>Garmin Venu 4</h2>
+      <p>Elegant smartwatch med skarp AMOLED-skærm, indbygget GPS, søvn- og sundhedsmåling samt lang batteritid.</p>
+      <button onclick="selectGift('Garmin Venu 4')">Vælg Garmin Venu 4</button>
+    </div>
+
+    <div class="card">
+      <img src="kikkert.jpg" alt="DOF BirdLife Starling">
+      <h2>DOF BirdLife Starling 8x42</h2>
+      <p>Vandtæt og lysstærk kikkert med 1,2 m nærfokus og bredt synsfelt – skabt til fugle og naturoplevelser.</p>
+      <button onclick="selectGift('DOF BirdLife Starling kikkert')">Vælg kikkerten</button>
+    </div>
+
+    <div class="card">
+      <img src="skistoevler.jpg" alt="Tilpassede skistøvler">
+      <h2>Tilpassede skistøvler</h2>
+      <p>Professionel bootfitting og skistøvler tilpasset præcis til dine fødder for maksimal komfort og kontrol på pisten.</p>
+      <button onclick="selectGift('Tilpassede skistøvler')">Vælg skistøvler</button>
+    </div>
+  </div>
+
+  <div id="confirmation">
+    <h2>🎁 Fantastisk valg!</h2>
+    <p id="chosenText" style="font-size: 1.1rem; font-weight: bold; color: #b8292f;"></p>
+    <p>Tryk på knappen herunder for at sende dit valg til mig:</p>
+    <a id="smsLink" class="action-btn" href="#">Send mit valg på SMS</a>
+    <button onclick="resetChoice()" style="background:#ccc; color:#333; margin-top:15px;">Fortryd og vælg om</button>
+  </div>
+
+  <script>
+    function selectGift(giftName) {
+      document.getElementById('giftList').style.display = 'none';
+      document.getElementById('confirmation').style.display = 'block';
+      document.getElementById('chosenText').innerText = 'Du har valgt: ' + giftName;
+      
+      // Indsæt evt. dit telefonnummer efter "sms:" (f.eks. sms:+4512345678)
+      const message = encodeURIComponent('Glædelig jul! Jeg har valgt min julegave: ' + giftName + ' 🎄🎁');
+      document.getElementById('smsLink').href = 'sms:?&body=' + message;
+    }
+
+    function resetChoice() {
+      document.getElementById('confirmation').style.display = 'none';
+      document.getElementById('giftList').style.display = 'flex';
+    }
+  </script>
+
+</body>
+</html>
